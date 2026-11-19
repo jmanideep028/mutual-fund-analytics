@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Data CSVs are committed (course deliverable). Large files (*.db) stay ignored.
+
+# Local databases
+*.db
+*.sqlite
+venv/

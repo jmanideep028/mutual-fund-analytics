@@ -1,0 +1,401 @@
+
+====================================================================================================
+TASK 2 - LOADING CSVs FROM C:\Users\manin\Downloads\mutual-fund-analytics\mutual-fund-analytics\data\raw
+====================================================================================================
+  loaded 01_fund_master.csv                               40 rows x 15  cols   (encoding: utf-8)
+  loaded 02_nav_history.csv                           46,000 rows x 3   cols   (encoding: utf-8)
+  loaded 03_aum_by_fund_house.csv                         90 rows x 5   cols   (encoding: utf-8)
+  loaded 04_monthly_sip_inflows.csv                       48 rows x 6   cols   (encoding: utf-8)
+  loaded 05_category_inflows.csv                         144 rows x 3   cols   (encoding: utf-8)
+  loaded 06_industry_folio_count.csv                      21 rows x 6   cols   (encoding: utf-8)
+  loaded 07_scheme_performance.csv                        40 rows x 19  cols   (encoding: utf-8)
+  loaded 08_investor_transactions.csv                 32,778 rows x 13  cols   (encoding: utf-8)
+  loaded 09_portfolio_holdings.csv                       322 rows x 8   cols   (encoding: utf-8)
+  loaded 10_benchmark_indices.csv                      8,050 rows x 3   cols   (encoding: utf-8)
+
+----------------------------------------------------------------------------------------------------
+DATASET: 01_fund_master
+----------------------------------------------------------------------------------------------------
+shape: (40, 15)
+
+dtypes / completeness:
+                      dtype  non_null  nulls  null_%  unique
+amfi_code             int64        40      0     0.0      40
+fund_house           object        40      0     0.0      10
+scheme_name          object        40      0     0.0      40
+category             object        40      0     0.0       2
+sub_category         object        40      0     0.0      12
+plan                 object        40      0     0.0       2
+launch_date          object        40      0     0.0      34
+benchmark            object        40      0     0.0      10
+expense_ratio_pct   float64        40      0     0.0      31
+exit_load_pct       float64        40      0     0.0       3
+min_sip_amount        int64        40      0     0.0       1
+min_lumpsum_amount    int64        40      0     0.0       3
+fund_manager         object        40      0     0.0      29
+risk_category        object        40      0     0.0       5
+sebi_category_code   object        40      0     0.0       9
+
+head():
+   amfi_code       fund_house                                   scheme_name category sub_category     plan launch_date                  benchmark  expense_ratio_pct  exit_load_pct  min_sip_amount  min_lumpsum_amount   fund_manager risk_category sebi_category_code
+0     119551  SBI Mutual Fund     SBI Bluechip Fund - Regular Plan - Growth   Equity    Large Cap  Regular  2006-02-14              NIFTY 100 TRI               1.54            1.0             500                1000  Sohini Andani      Moderate               EC01
+1     119552  SBI Mutual Fund      SBI Bluechip Fund - Direct Plan - Growth   Equity    Large Cap   Direct  2013-01-01              NIFTY 100 TRI               0.66            1.0             500                1000  Sohini Andani      Moderate               EC01
+2     119598  SBI Mutual Fund    SBI Small Cap Fund - Regular Plan - Growth   Equity    Small Cap  Regular  2009-09-09       BSE 250 SmallCap TRI               1.43            1.0             500                1000  R. Srinivasan     Very High               EC03
+3     119599  SBI Mutual Fund     SBI Small Cap Fund - Direct Plan - Growth   Equity    Small Cap   Direct  2013-01-01       BSE 250 SmallCap TRI               0.72            1.0             500                1000  R. Srinivasan     Very High               EC03
+4     119120  SBI Mutual Fund  SBI Magnum Gilt Fund - Regular Plan - Growth     Debt         Gilt  Regular  2000-12-30  CRISIL Dynamic Gilt Index               0.77            0.0             500                1000   Dinesh Ahuja           Low               DC02
+
+anomalies: 2 (0 high)
+  [INFO] min_sip_amount               Constant column (single value)  500
+  [INFO] launch_date                  Dates stored as text (convert to datetime in Day 2)  range 1996-09-11 -> 2015-12-28
+
+----------------------------------------------------------------------------------------------------
+DATASET: 02_nav_history
+----------------------------------------------------------------------------------------------------
+shape: (46000, 3)
+
+dtypes / completeness:
+             dtype  non_null  nulls  null_%  unique
+amfi_code    int64     46000      0     0.0      40
+date        object     46000      0     0.0    1150
+nav        float64     46000      0     0.0   45594
+
+head():
+   amfi_code        date      nav
+0     119551  2022-01-03  54.3856
+1     119551  2022-01-04  54.3474
+2     119551  2022-01-05  54.6869
+3     119551  2022-01-06  55.4550
+4     119551  2022-01-07  55.3692
+
+anomalies: 1 (0 high)
+  [INFO] date                         Dates stored as text (convert to datetime in Day 2)  range 2022-01-03 -> 2026-05-29
+
+----------------------------------------------------------------------------------------------------
+DATASET: 03_aum_by_fund_house
+----------------------------------------------------------------------------------------------------
+shape: (90, 5)
+
+dtypes / completeness:
+                  dtype  non_null  nulls  null_%  unique
+date             object        90      0     0.0       9
+fund_house       object        90      0     0.0      10
+aum_lakh_crore  float64        90      0     0.0      82
+aum_crore         int64        90      0     0.0      82
+num_schemes       int64        90      0     0.0      10
+
+head():
+         date           fund_house  aum_lakh_crore  aum_crore  num_schemes
+0  2022-03-31      SBI Mutual Fund            6.05     605000          186
+1  2022-03-31  ICICI Prudential MF            4.65     465000          216
+2  2022-03-31     HDFC Mutual Fund            4.35     435000          195
+3  2022-03-31      Nippon India MF            2.70     270000          177
+4  2022-03-31    Kotak Mahindra MF            2.70     270000          168
+
+anomalies: 1 (0 high)
+  [INFO] date                         Dates stored as text (convert to datetime in Day 2)  range 2022-03-31 -> 2025-12-31
+
+----------------------------------------------------------------------------------------------------
+DATASET: 04_monthly_sip_inflows
+----------------------------------------------------------------------------------------------------
+shape: (48, 6)
+
+dtypes / completeness:
+                             dtype  non_null  nulls  null_%  unique
+month                       object        48      0     0.0      48
+sip_inflow_crore             int64        48      0     0.0      45
+active_sip_accounts_crore  float64        48      0     0.0      44
+new_sip_accounts_lakh      float64        48      0     0.0      29
+sip_aum_lakh_crore         float64        48      0     0.0      48
+yoy_growth_pct             float64        36     12    25.0      36
+
+head():
+     month  sip_inflow_crore  active_sip_accounts_crore  new_sip_accounts_lakh  sip_aum_lakh_crore  yoy_growth_pct
+0  2022-01             11517                       4.91                   9.10                4.80             NaN
+1  2022-02             11438                       4.93                   8.20                4.85             NaN
+2  2022-03             12328                       5.09                  10.50                5.01             NaN
+3  2022-04             11863                       5.48                   9.52                5.12             NaN
+4  2022-05             12286                       5.55                   8.10                5.15             NaN
+
+anomalies: 1 (1 high)
+  [HIGH] yoy_growth_pct               Missing values  12 (25.0%)
+
+----------------------------------------------------------------------------------------------------
+DATASET: 05_category_inflows
+----------------------------------------------------------------------------------------------------
+shape: (144, 3)
+
+dtypes / completeness:
+                    dtype  non_null  nulls  null_%  unique
+month              object       144      0     0.0      12
+category           object       144      0     0.0      12
+net_inflow_crore  float64       144      0     0.0     142
+
+head():
+     month         category  net_inflow_crore
+0  2024-04        Large Cap            2413.0
+1  2024-04          Mid Cap            3897.0
+2  2024-04        Small Cap            3533.0
+3  2024-04        Flexi Cap            4947.0
+4  2024-04  Large & Mid Cap            4214.0
+
+anomalies: 0 (0 high)
+
+----------------------------------------------------------------------------------------------------
+DATASET: 06_industry_folio_count
+----------------------------------------------------------------------------------------------------
+shape: (21, 6)
+
+dtypes / completeness:
+                       dtype  non_null  nulls  null_%  unique
+month                 object        21      0     0.0      21
+total_folios_crore   float64        21      0     0.0      21
+equity_folios_crore  float64        21      0     0.0      21
+debt_folios_crore    float64        21      0     0.0      21
+hybrid_folios_crore  float64        21      0     0.0      20
+others_folios_crore  float64        21      0     0.0      21
+
+head():
+     month  total_folios_crore  equity_folios_crore  debt_folios_crore  hybrid_folios_crore  others_folios_crore
+0  2022-01               13.26                 9.28               1.86                 0.80                 1.33
+1  2022-04               13.91                 9.74               1.95                 0.83                 1.39
+2  2022-07               13.85                 9.69               1.94                 0.83                 1.38
+3  2022-10               14.12                 9.88               1.98                 0.85                 1.41
+4  2023-01               14.81                10.37               2.07                 0.89                 1.48
+
+anomalies: 0 (0 high)
+
+----------------------------------------------------------------------------------------------------
+DATASET: 07_scheme_performance
+----------------------------------------------------------------------------------------------------
+shape: (40, 19)
+
+dtypes / completeness:
+                      dtype  non_null  nulls  null_%  unique
+amfi_code             int64        40      0     0.0      40
+scheme_name          object        40      0     0.0      40
+fund_house           object        40      0     0.0      10
+category             object        40      0     0.0      12
+plan                 object        40      0     0.0       2
+return_1yr_pct      float64        40      0     0.0      39
+return_3yr_pct      float64        40      0     0.0      40
+return_5yr_pct      float64        40      0     0.0      40
+benchmark_3yr_pct   float64        40      0     0.0      40
+alpha               float64        40      0     0.0      36
+beta                float64        40      0     0.0      22
+sharpe_ratio        float64        40      0     0.0      24
+sortino_ratio       float64        40      0     0.0      34
+std_dev_ann_pct     float64        40      0     0.0       9
+max_drawdown_pct    float64        40      0     0.0      39
+aum_crore             int64        40      0     0.0      40
+expense_ratio_pct   float64        40      0     0.0      31
+morningstar_rating    int64        40      0     0.0       3
+risk_grade           object        40      0     0.0       5
+
+head():
+   amfi_code                                   scheme_name       fund_house   category     plan  return_1yr_pct  return_3yr_pct  return_5yr_pct  benchmark_3yr_pct  alpha  beta  sharpe_ratio  sortino_ratio  std_dev_ann_pct  max_drawdown_pct  aum_crore  expense_ratio_pct  morningstar_rating risk_grade
+0     119551     SBI Bluechip Fund - Regular Plan - Growth  SBI Mutual Fund  Large Cap  Regular           12.42           12.36           14.45              11.49   0.87  0.89          0.88           1.29             14.0            -21.70      14288               1.54                   4   Moderate
+1     119552      SBI Bluechip Fund - Direct Plan - Growth  SBI Mutual Fund  Large Cap   Direct           15.25           11.30           14.23               9.52   1.78  0.87          0.81           1.29             14.0            -24.43       1231               0.66                   3   Moderate
+2     119598    SBI Small Cap Fund - Regular Plan - Growth  SBI Mutual Fund  Small Cap  Regular           24.56           23.39           20.67              22.16   1.23  0.89          0.94           1.35             25.0            -13.35      19259               1.43                   5  Very High
+3     119599     SBI Small Cap Fund - Direct Plan - Growth  SBI Mutual Fund  Small Cap   Direct           20.59           23.14           21.82              22.01   1.13  1.04          0.93           1.67             25.0            -24.78      36061               0.72                   4  Very High
+4     119120  SBI Magnum Gilt Fund - Regular Plan - Growth  SBI Mutual Fund       Gilt  Regular            5.34            6.07            5.43               4.47   1.60  0.22          1.52           2.11              4.0             -2.30      24101               0.77                   5        Low
+
+anomalies: 0 (0 high)
+
+----------------------------------------------------------------------------------------------------
+DATASET: 08_investor_transactions
+----------------------------------------------------------------------------------------------------
+shape: (32778, 13)
+
+dtypes / completeness:
+                      dtype  non_null  nulls  null_%  unique
+investor_id          object     32778      0     0.0    5000
+transaction_date     object     32778      0     0.0     516
+amfi_code             int64     32778      0     0.0      40
+transaction_type     object     32778      0     0.0       3
+amount_inr            int64     32778      0     0.0   23822
+state                object     32778      0     0.0      12
+city                 object     32778      0     0.0      24
+city_tier            object     32778      0     0.0       2
+age_group            object     32778      0     0.0       5
+gender               object     32778      0     0.0       2
+annual_income_lakh  float64     32778      0     0.0     804
+payment_mode         object     32778      0     0.0       4
+kyc_status           object     32778      0     0.0       2
+
+head():
+  investor_id transaction_date  amfi_code transaction_type  amount_inr        state       city city_tier age_group  gender  annual_income_lakh payment_mode kyc_status
+0   INV003054       2024-01-01     119092              SIP        1834    Telangana  Hyderabad       T30       56+  Female                77.1          UPI   Verified
+1   INV002952       2024-01-01     148567       Redemption      392882       Punjab   Amritsar       B30     18-25    Male                 7.1       Cheque   Verified
+2   INV003420       2024-01-01     118636              SIP         912      Haryana  Faridabad       B30     36-45    Male                47.2      Mandate   Verified
+3   INV003436       2024-01-01     118634              SIP        1102  Maharashtra     Mumbai       T30     36-45  Female                54.4       Cheque    Pending
+4   INV004691       2024-01-01     119094          Lumpsum        8682        Delhi      Noida       T30     26-35    Male                14.5  Net Banking    Pending
+
+anomalies: 1 (0 high)
+  [INFO] transaction_date             Dates stored as text (convert to datetime in Day 2)  range 2024-01-01 -> 2025-05-30
+
+----------------------------------------------------------------------------------------------------
+DATASET: 09_portfolio_holdings
+----------------------------------------------------------------------------------------------------
+shape: (322, 8)
+
+dtypes / completeness:
+                     dtype  non_null  nulls  null_%  unique
+amfi_code            int64       322      0     0.0      34
+stock_symbol        object       322      0     0.0      30
+stock_name          object       322      0     0.0      30
+sector              object       322      0     0.0      14
+weight_pct         float64       322      0     0.0     295
+market_value_cr    float64       322      0     0.0     322
+current_price_inr  float64       322      0     0.0     322
+portfolio_date      object       322      0     0.0       1
+
+head():
+   amfi_code stock_symbol                stock_name       sector  weight_pct  market_value_cr  current_price_inr portfolio_date
+0     119551    POWERGRID    Power Grid Corporation    Utilities       13.85           737.09            6011.08     2025-12-31
+1     119551     HDFCBANK             HDFC Bank Ltd      Banking       11.19            88.97            1074.65     2025-12-31
+2     119551       GRASIM     Grasim Industries Ltd  Diversified        9.90           208.45            5964.59     2025-12-31
+3     119551      DRREDDY  Dr. Reddy's Laboratories       Pharma        4.76           161.32            3748.82     2025-12-31
+4     119551   ASIANPAINT          Asian Paints Ltd       Paints       10.25           725.90            1321.45     2025-12-31
+
+anomalies: 1 (0 high)
+  [INFO] portfolio_date               Dates stored as text (convert to datetime in Day 2)  range 2025-12-31 -> 2025-12-31
+
+----------------------------------------------------------------------------------------------------
+DATASET: 10_benchmark_indices
+----------------------------------------------------------------------------------------------------
+shape: (8050, 3)
+
+dtypes / completeness:
+               dtype  non_null  nulls  null_%  unique
+date          object      8050      0     0.0    1150
+index_name    object      8050      0     0.0       7
+close_value  float64      8050      0     0.0    8027
+
+head():
+         date index_name  close_value
+0  2022-01-03    NIFTY50     17492.79
+1  2022-01-04    NIFTY50     17689.64
+2  2022-01-05    NIFTY50     17835.05
+3  2022-01-06    NIFTY50     17878.51
+4  2022-01-07    NIFTY50     17759.15
+
+anomalies: 1 (0 high)
+  [INFO] date                         Dates stored as text (convert to datetime in Day 2)  range 2022-01-03 -> 2026-05-29
+
+====================================================================================================
+TASK 5 - EXPLORING FUND MASTER  (01_fund_master)
+====================================================================================================
+Detected columns -> AMFI code: amfi_code  |  fund_house: fund_house  |  category: category  |  sub_category: sub_category  |  risk_grade: risk_category
+All columns: ['amfi_code', 'fund_house', 'scheme_name', 'category', 'sub_category', 'plan', 'launch_date', 'benchmark', 'expense_ratio_pct', 'exit_load_pct', 'min_sip_amount', 'min_lumpsum_amount', 'fund_manager', 'risk_category', 'sebi_category_code']
+
+
+FUND HOUSE  (column 'fund_house')  -  10 unique
+                          schemes
+fund_house                       
+SBI Mutual Fund                 5
+HDFC Mutual Fund                5
+ICICI Prudential MF             5
+Nippon India MF                 5
+Kotak Mahindra MF               4
+Axis Mutual Fund                4
+Aditya Birla Sun Life MF        3
+UTI Mutual Fund                 3
+Mirae Asset MF                  3
+DSP Mutual Fund                 3
+
+CATEGORY  (column 'category')  -  2 unique
+          schemes
+category         
+Equity         34
+Debt            6
+
+SUB CATEGORY  (column 'sub_category')  -  12 unique
+                 schemes
+sub_category            
+Large Cap             14
+Mid Cap                7
+Small Cap              6
+Liquid                 3
+Gilt                   2
+Flexi Cap              2
+Value                  1
+Short Duration         1
+Index/ETF              1
+Index                  1
+Large & Mid Cap        1
+ELSS                   1
+
+RISK GRADE  (column 'risk_category')  -  5 unique
+                 schemes
+risk_category           
+Moderate              16
+High                   8
+Very High              6
+Low                    6
+Moderately High        4
+
+CATEGORY -> SUB-CATEGORY (scheme counts):
+                          schemes
+category sub_category            
+Debt     Gilt                   2
+         Liquid                 3
+         Short Duration         1
+Equity   ELSS                   1
+         Flexi Cap              2
+         Index                  1
+         Index/ETF              1
+         Large & Mid Cap        1
+         Large Cap             14
+         Mid Cap                7
+         Small Cap              6
+         Value                  1
+
+CATEGORY x RISK GRADE:
+risk_category  High  Low  Moderate  Moderately High  Very High
+category                                                      
+Debt              0    6         0                0          0
+Equity            8    0        16                4          6
+
+AMFI code profile (fund_master):
+  dtype=int64  rows=40  null=0  unique=40  duplicates=0  non-numeric=0
+  numeric range: 100016 -> 149324
+  digit-length distribution: {6: 40}
+
+UNDERSTANDING AMFI SCHEME CODES
+  * AMFI (Association of Mutual Funds in India) assigns every scheme plan/option a numeric code.
+  * The code is per PLAN + OPTION, not per fund: Direct-Growth, Regular-Growth, Direct-IDCW, ... each
+    have their own code. So one 'fund' such as HDFC Top 100 maps to several codes.
+  * The code is an opaque identifier. It does NOT encode the fund house, category or risk level, and
+    codes are issued roughly in order of registration (lower number = generally older scheme).
+  * It is different from the ISIN (12-character alphanumeric starting 'INF...'), which is also per option.
+    mfapi.in and the AMFI NAVAll feed key everything on the AMFI code - so it is our join key between
+    fund_master and nav_history.
+  * Always store as TEXT/INT consistently: a NaN in an int column silently turns codes into floats
+    ('119551.0'), which then fail to match.
+
+====================================================================================================
+TASK 6 - VALIDATING AMFI CODES  (01_fund_master  vs  02_nav_history)
+====================================================================================================
+nav_history layout detected: long   |   distinct codes in nav_history: 40
+
+fund_master codes            : 40 unique  (0 null, 0 duplicated)
+codes found in nav_history   : 40  (100.00% coverage)
+master codes MISSING in NAV  : 0  []
+NAV codes NOT in master      : 0  []
+schemes with < 30 NAV records : 0
+NAV date coverage            : 03-Jan-2022 -> 29-May-2026
+stale schemes (last NAV > 7d behind newest): 0  (closed/merged funds, normally)
+schemes with a gap > 10 days : 0
+NAV rows per scheme          : min 1,150 | median 1,150 | max 1,150
+duplicate (code, date) rows  : 0
+future-dated NAV rows        : 0  (excluded from coverage/gap stats)
+null / non-positive NAV rows : 0
+
+>>> VALIDATION RESULT: PASS  (every fund_master code exists in nav_history)
+
+====================================================================================================
+DAY 1 INGESTION COMPLETE
+====================================================================================================
+  data-quality summary : C:\Users\manin\Downloads\mutual-fund-analytics\mutual-fund-analytics\reports\day1_data_quality_summary.md
+  console log          : C:\Users\manin\Downloads\mutual-fund-analytics\mutual-fund-analytics\reports\day1_ingestion_log.txt
+  inventory / anomalies: C:\Users\manin\Downloads\mutual-fund-analytics\mutual-fund-analytics\data\processed

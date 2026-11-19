@@ -1,0 +1,11 @@
+dataset,rows,columns,null_cells,duplicate_rows,anomalies,high_severity
+01_fund_master,40,15,0,0,2,0
+02_nav_history,46000,3,0,0,1,0
+03_aum_by_fund_house,90,5,0,0,1,0
+04_monthly_sip_inflows,48,6,12,0,1,1
+05_category_inflows,144,3,0,0,0,0
+06_industry_folio_count,21,6,0,0,0,0
+07_scheme_performance,40,19,0,0,0,0
+08_investor_transactions,32778,13,0,0,1,0
+09_portfolio_holdings,322,8,0,0,1,0
+10_benchmark_indices,8050,3,0,0,1,0

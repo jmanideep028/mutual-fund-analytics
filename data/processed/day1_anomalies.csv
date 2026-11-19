@@ -1,0 +1,9 @@
+dataset,column,severity,issue,detail
+01_fund_master,min_sip_amount,INFO,Constant column (single value),500
+01_fund_master,launch_date,INFO,Dates stored as text (convert to datetime in Day 2),range 1996-09-11 -> 2015-12-28
+02_nav_history,date,INFO,Dates stored as text (convert to datetime in Day 2),range 2022-01-03 -> 2026-05-29
+03_aum_by_fund_house,date,INFO,Dates stored as text (convert to datetime in Day 2),range 2022-03-31 -> 2025-12-31
+04_monthly_sip_inflows,yoy_growth_pct,HIGH,Missing values,12 (25.0%)
+08_investor_transactions,transaction_date,INFO,Dates stored as text (convert to datetime in Day 2),range 2024-01-01 -> 2025-05-30
+09_portfolio_holdings,portfolio_date,INFO,Dates stored as text (convert to datetime in Day 2),range 2025-12-31 -> 2025-12-31
+10_benchmark_indices,date,INFO,Dates stored as text (convert to datetime in Day 2),range 2022-01-03 -> 2026-05-29
