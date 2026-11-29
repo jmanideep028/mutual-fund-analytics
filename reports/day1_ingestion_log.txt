@@ -1,6 +1,6 @@
 
 ====================================================================================================
-TASK 2 - LOADING CSVs FROM C:\Users\manin\Downloads\mutual-fund-analytics\mutual-fund-analytics\data\raw
+TASK 2 - LOADING CSVs FROM C:\Users\manin\Downloads\mutual-fund-analytics-day1\mutual-fund-analytics\data\raw
 ====================================================================================================
   loaded 01_fund_master.csv                               40 rows x 15  cols   (encoding: utf-8)
   loaded 02_nav_history.csv                           46,000 rows x 3   cols   (encoding: utf-8)
@@ -21,20 +21,20 @@ shape: (40, 15)
 dtypes / completeness:
                       dtype  non_null  nulls  null_%  unique
 amfi_code             int64        40      0     0.0      40
-fund_house           object        40      0     0.0      10
-scheme_name          object        40      0     0.0      40
-category             object        40      0     0.0       2
-sub_category         object        40      0     0.0      12
-plan                 object        40      0     0.0       2
-launch_date          object        40      0     0.0      34
-benchmark            object        40      0     0.0      10
+fund_house              str        40      0     0.0      10
+scheme_name             str        40      0     0.0      40
+category                str        40      0     0.0       2
+sub_category            str        40      0     0.0      12
+plan                    str        40      0     0.0       2
+launch_date             str        40      0     0.0      34
+benchmark               str        40      0     0.0      10
 expense_ratio_pct   float64        40      0     0.0      31
 exit_load_pct       float64        40      0     0.0       3
 min_sip_amount        int64        40      0     0.0       1
 min_lumpsum_amount    int64        40      0     0.0       3
-fund_manager         object        40      0     0.0      29
-risk_category        object        40      0     0.0       5
-sebi_category_code   object        40      0     0.0       9
+fund_manager            str        40      0     0.0      29
+risk_category           str        40      0     0.0       5
+sebi_category_code      str        40      0     0.0       9
 
 head():
    amfi_code       fund_house                                   scheme_name category sub_category     plan launch_date                  benchmark  expense_ratio_pct  exit_load_pct  min_sip_amount  min_lumpsum_amount   fund_manager risk_category sebi_category_code
@@ -56,7 +56,7 @@ shape: (46000, 3)
 dtypes / completeness:
              dtype  non_null  nulls  null_%  unique
 amfi_code    int64     46000      0     0.0      40
-date        object     46000      0     0.0    1150
+date           str     46000      0     0.0    1150
 nav        float64     46000      0     0.0   45594
 
 head():
@@ -77,8 +77,8 @@ shape: (90, 5)
 
 dtypes / completeness:
                   dtype  non_null  nulls  null_%  unique
-date             object        90      0     0.0       9
-fund_house       object        90      0     0.0      10
+date                str        90      0     0.0       9
+fund_house          str        90      0     0.0      10
 aum_lakh_crore  float64        90      0     0.0      82
 aum_crore         int64        90      0     0.0      82
 num_schemes       int64        90      0     0.0      10
@@ -101,7 +101,7 @@ shape: (48, 6)
 
 dtypes / completeness:
                              dtype  non_null  nulls  null_%  unique
-month                       object        48      0     0.0      48
+month                          str        48      0     0.0      48
 sip_inflow_crore             int64        48      0     0.0      45
 active_sip_accounts_crore  float64        48      0     0.0      44
 new_sip_accounts_lakh      float64        48      0     0.0      29
@@ -126,8 +126,8 @@ shape: (144, 3)
 
 dtypes / completeness:
                     dtype  non_null  nulls  null_%  unique
-month              object       144      0     0.0      12
-category           object       144      0     0.0      12
+month                 str       144      0     0.0      12
+category              str       144      0     0.0      12
 net_inflow_crore  float64       144      0     0.0     142
 
 head():
@@ -147,7 +147,7 @@ shape: (21, 6)
 
 dtypes / completeness:
                        dtype  non_null  nulls  null_%  unique
-month                 object        21      0     0.0      21
+month                    str        21      0     0.0      21
 total_folios_crore   float64        21      0     0.0      21
 equity_folios_crore  float64        21      0     0.0      21
 debt_folios_crore    float64        21      0     0.0      21
@@ -172,10 +172,10 @@ shape: (40, 19)
 dtypes / completeness:
                       dtype  non_null  nulls  null_%  unique
 amfi_code             int64        40      0     0.0      40
-scheme_name          object        40      0     0.0      40
-fund_house           object        40      0     0.0      10
-category             object        40      0     0.0      12
-plan                 object        40      0     0.0       2
+scheme_name             str        40      0     0.0      40
+fund_house              str        40      0     0.0      10
+category                str        40      0     0.0      12
+plan                    str        40      0     0.0       2
 return_1yr_pct      float64        40      0     0.0      39
 return_3yr_pct      float64        40      0     0.0      40
 return_5yr_pct      float64        40      0     0.0      40
@@ -189,7 +189,7 @@ max_drawdown_pct    float64        40      0     0.0      39
 aum_crore             int64        40      0     0.0      40
 expense_ratio_pct   float64        40      0     0.0      31
 morningstar_rating    int64        40      0     0.0       3
-risk_grade           object        40      0     0.0       5
+risk_grade              str        40      0     0.0       5
 
 head():
    amfi_code                                   scheme_name       fund_house   category     plan  return_1yr_pct  return_3yr_pct  return_5yr_pct  benchmark_3yr_pct  alpha  beta  sharpe_ratio  sortino_ratio  std_dev_ann_pct  max_drawdown_pct  aum_crore  expense_ratio_pct  morningstar_rating risk_grade
@@ -208,19 +208,19 @@ shape: (32778, 13)
 
 dtypes / completeness:
                       dtype  non_null  nulls  null_%  unique
-investor_id          object     32778      0     0.0    5000
-transaction_date     object     32778      0     0.0     516
+investor_id             str     32778      0     0.0    5000
+transaction_date        str     32778      0     0.0     516
 amfi_code             int64     32778      0     0.0      40
-transaction_type     object     32778      0     0.0       3
+transaction_type        str     32778      0     0.0       3
 amount_inr            int64     32778      0     0.0   23822
-state                object     32778      0     0.0      12
-city                 object     32778      0     0.0      24
-city_tier            object     32778      0     0.0       2
-age_group            object     32778      0     0.0       5
-gender               object     32778      0     0.0       2
+state                   str     32778      0     0.0      12
+city                    str     32778      0     0.0      24
+city_tier               str     32778      0     0.0       2
+age_group               str     32778      0     0.0       5
+gender                  str     32778      0     0.0       2
 annual_income_lakh  float64     32778      0     0.0     804
-payment_mode         object     32778      0     0.0       4
-kyc_status           object     32778      0     0.0       2
+payment_mode            str     32778      0     0.0       4
+kyc_status              str     32778      0     0.0       2
 
 head():
   investor_id transaction_date  amfi_code transaction_type  amount_inr        state       city city_tier age_group  gender  annual_income_lakh payment_mode kyc_status
@@ -241,13 +241,13 @@ shape: (322, 8)
 dtypes / completeness:
                      dtype  non_null  nulls  null_%  unique
 amfi_code            int64       322      0     0.0      34
-stock_symbol        object       322      0     0.0      30
-stock_name          object       322      0     0.0      30
-sector              object       322      0     0.0      14
+stock_symbol           str       322      0     0.0      30
+stock_name             str       322      0     0.0      30
+sector                 str       322      0     0.0      14
 weight_pct         float64       322      0     0.0     295
 market_value_cr    float64       322      0     0.0     322
 current_price_inr  float64       322      0     0.0     322
-portfolio_date      object       322      0     0.0       1
+portfolio_date         str       322      0     0.0       1
 
 head():
    amfi_code stock_symbol                stock_name       sector  weight_pct  market_value_cr  current_price_inr portfolio_date
@@ -267,8 +267,8 @@ shape: (8050, 3)
 
 dtypes / completeness:
                dtype  non_null  nulls  null_%  unique
-date          object      8050      0     0.0    1150
-index_name    object      8050      0     0.0       7
+date             str      8050      0     0.0    1150
+index_name       str      8050      0     0.0       7
 close_value  float64      8050      0     0.0    8027
 
 head():
@@ -318,8 +318,8 @@ Small Cap              6
 Liquid                 3
 Gilt                   2
 Flexi Cap              2
-Value                  1
 Short Duration         1
+Value                  1
 Index/ETF              1
 Index                  1
 Large & Mid Cap        1
@@ -396,6 +396,6 @@ null / non-positive NAV rows : 0
 ====================================================================================================
 DAY 1 INGESTION COMPLETE
 ====================================================================================================
-  data-quality summary : C:\Users\manin\Downloads\mutual-fund-analytics\mutual-fund-analytics\reports\day1_data_quality_summary.md
-  console log          : C:\Users\manin\Downloads\mutual-fund-analytics\mutual-fund-analytics\reports\day1_ingestion_log.txt
-  inventory / anomalies: C:\Users\manin\Downloads\mutual-fund-analytics\mutual-fund-analytics\data\processed
+  data-quality summary : C:\Users\manin\Downloads\mutual-fund-analytics-day1\mutual-fund-analytics\reports\day1_data_quality_summary.md
+  console log          : C:\Users\manin\Downloads\mutual-fund-analytics-day1\mutual-fund-analytics\reports\day1_ingestion_log.txt
+  inventory / anomalies: C:\Users\manin\Downloads\mutual-fund-analytics-day1\mutual-fund-analytics\data\processed

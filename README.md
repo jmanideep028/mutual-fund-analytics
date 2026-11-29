@@ -61,4 +61,5 @@ git commit -m "Day 1: Data ingestion complete"
 git push
 ```
 
-Raw and processed CSVs are committed (the Day 1 deliverable lists the raw CSV files). `*.db` files stay git-ignored.
+`data/raw/*` and `data/processed/*` are git-ignored (folders are kept via `.gitkeep`). Remove those
+lines from `.gitignore` if your course requires the CSVs in the repo. Reports are committed.
