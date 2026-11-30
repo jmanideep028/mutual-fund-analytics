@@ -1,0 +1,13 @@
+table,rows_loaded,source_rows,status
+dim_fund,40,40.0,MATCH
+dim_date,1612,,n/a (derived)
+dim_investor,5000,,n/a (derived)
+fact_nav,46000,46000.0,MATCH
+fact_transactions,32778,32778.0,MATCH
+fact_performance,40,40.0,MATCH
+fact_portfolio,322,322.0,MATCH
+fact_aum,90,90.0,MATCH
+fact_sip_industry,48,48.0,MATCH
+fact_category_inflow,144,144.0,MATCH
+fact_folio,21,21.0,MATCH
+fact_benchmark,8050,8050.0,MATCH

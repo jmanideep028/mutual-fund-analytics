@@ -5,7 +5,7 @@ numpy>=1.24
 matplotlib>=3.7
 seaborn>=0.12
 plotly>=5.15
-sqlalchemy>=2.0
+sqlalchemy==2.0.36
 requests>=2.31
 scipy>=1.10
-jupyter>=1.0
+ipykernel

@@ -1,0 +1,45 @@
+dataset,check,rows_affected,action
+fund_master,duplicate amfi_code,0,none found
+fund_master,null values,0,none found
+fund_master,expense ratio outside 0.1-2.5%,0,none found
+fund_master,inconsistent sub_category 'Index' vs 'Index/ETF',2,kept as-is (distinct schemes); documented
+nav_history,raw rows,46000,loaded
+nav_history,"duplicate (code,date)",0,dropped
+nav_history,NAV <= 0 or null,0,removed
+nav_history,codes not in fund_master,0,removed
+nav_history,missing business days forward-filled,0,ffill after reindex
+nav_history,|daily return| > 10% (outlier check),0,none found
+nav_history,final rows,46000,40 funds x 1150 business days
+transactions,raw rows,32778,loaded
+transactions,unparseable dates,0,dropped
+transactions,unmapped transaction_type,0,dropped
+transactions,amount <= 0,0,removed
+transactions,"kyc_status outside {Verified,Pending}",0,none found
+transactions,amfi_code not in fund_master,0,removed
+transactions,exact duplicate rows,0,dropped
+transactions,Gurugram mapped to Delhi (should be Haryana),873,state corrected to Haryana
+transactions,transactions dated on Sat/Sun,9231,kept + flagged (is_weekend_txn)
+transactions,SIP amount below scheme min_sip (Rs.500),880,kept + flagged (sip_below_min_flag)
+transactions,investors with mixed KYC status over time,1974,kept per-txn; dim_investor uses latest status
+transactions,final rows,32778,clean
+performance,non-numeric / null metric values,0,none found
+performance,negative Sharpe ratios,0,flagged (none found)
+performance,expense ratio outside 0.1-2.5%,0,flagged (none found)
+performance,expense ratio differs from fund_master,0,consistent
+performance,alpha != return_3yr - benchmark_3yr,0,consistent with spec definition
+performance,"implausibly high Sharpe (>3, liquid funds)",3,kept + anomaly_note; recompute Day 4
+holdings,duplicate upload '09_portfolio_holdings 1.csv' identical to original,322,second file ignored
+holdings,"duplicate (fund, stock)",0,dropped
+holdings,funds whose weights not within 100 +/- 0.1,0,none found
+holdings,amfi_code not in fund_master,0,none found
+holdings,funds covered by holdings,34,34 equity funds (6 debt funds have none - expected)
+aum,aum_crore != aum_lakh_crore x 1e5,0,units consistent
+aum,"snapshots are irregular (9 dates, 10 AMCs each)",9,documented; not quarterly-complete
+sip,"null yoy_growth_pct (first 12 months, no prior year)",12,left NULL (expected)
+category,months x categories complete (12 x 12),144,ok
+category,"categories not present in fund_master (Value/Contra, Sectoral/Thematic, Hybrid)",3,documented mapping gap
+folio,|total - sum(parts)| > 0.02 crore,0,rounding only
+folio,"snapshots are irregular (21 rows, not monthly)",21,documented
+benchmark,"duplicate (index,date)",0,dropped
+benchmark,close_value <= 0,0,none found
+sqlite,foreign key violations,0,none
