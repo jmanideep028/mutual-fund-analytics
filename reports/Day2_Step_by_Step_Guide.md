@@ -5,17 +5,31 @@
 Every number in "Expected output" below comes from running this on your actual files, so you can check yourself.
 
 ---
-## STEP 0 – Setup (15 min)
+## STEP 0 – Setup on Windows / OneDrive (15 min)
+Run these in **Git Bash** (VS Code → Terminal). Put the virtual environment **outside OneDrive**: a venv inside a deep OneDrive path triggers `OSError: No such file or directory ... jedi\third_party` (Windows 260-character path limit).
 ```bash
-cd bluestock_mf_capstone
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+mkdir -p ~/venvs
+python -m venv ~/venvs/bluestock
+source ~/venvs/bluestock/Scripts/activate        # prompt must show (bluestock)
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt        # always "python -m pip", never plain "pip"
+python -c "import sys; print(sys.prefix)"        # must end in venvs\bluestock
+python -c "import pandas, numpy, matplotlib, seaborn, plotly, sqlalchemy, scipy, requests, ipykernel; print('all good')"
 ```
-Put the 10 raw CSVs in `data/raw/` with clean names (`01_fund_master.csv` … `10_benchmark_indices.csv`).
-**Trap:** you uploaded `09_portfolio_holdings.csv` **twice** (`... 1.csv` is byte-identical). Keep only one.
-**Check:** `ls data/raw` shows exactly 10 files.
+`requirements.txt` must contain `ipykernel` (not `jupyter`/`notebook`, which pull in JupyterLab and the long-path failure) and `sqlalchemy==2.0.36`.
+**If `import sqlalchemy` says "Application Control policy has blocked this file":** Windows is blocking one compiled file. Fix:
+```bash
+python -m pip uninstall -y sqlalchemy
+DISABLE_SQLALCHEMY_CEXT=1 python -m pip install --no-binary sqlalchemy --no-cache-dir "sqlalchemy==2.0.36"
+```
+**VS Code:** `Ctrl+Shift+P` → *Python: Select Interpreter* → `C:\Users\<you>\venvs\bluestock\Scripts\python.exe`.
+Put the 10 raw CSVs in `data/raw/` named `01_fund_master.csv` … `10_benchmark_indices.csv`.
+**Trap:** `09_portfolio_holdings.csv` was uploaded **twice** (`... 1.csv` is byte-identical) – keep one.
+**Check:** `ls data/raw` shows the 10 files (extra `live_nav_*.csv` from Day 1 are harmless).
 
 ## STEP 1 – Create a notebook `notebooks/02_data_cleaning.ipynb` (5 min)
+> **Terminal vs notebook:** only `git`, `python`, `cd`, `ls`, `pip` commands go in the terminal. Anything starting with `import`, `from` or `df =` is **Python** and goes in a notebook cell (in Git Bash it gives `from: command not found`).
+> The finished notebook is provided: open `notebooks/02_data_cleaning.ipynb` in VS Code → **Select Kernel** (top right) → `bluestock` → **Run All**. Building it yourself? Create the file and add one cell per code block below, in order.
 First cell – paths via `pathlib` (never hard-code `C:\...`):
 ```python
 from pathlib import Path
@@ -102,6 +116,49 @@ Also confirmed: `alpha = return_3yr − benchmark_3yr` for all 40 rows (this is 
 | 09 holdings | check weights sum to 100 | all 34 equity funds sum to 100 ± 0.02; 6 debt funds have no holdings (expected) |
 | 10 benchmark | dedupe, add daily return | 7 indices × 1,150 days, clean |
 
+Notebook cell that does all of it **and saves the clean CSVs** (this produces the files in `data/processed/`):
+```python
+def fiscal_year(ts):                                   # Indian FY: Apr-Mar
+    y = ts.year if ts.month >= 4 else ts.year - 1
+    return f"FY{y}-{str(y+1)[-2:]}"
+
+fm = pd.read_csv(RAW/"01_fund_master.csv")
+for c in fm.select_dtypes(exclude="number"): fm[c] = fm[c].astype(str).str.strip()
+fm["launch_date"] = pd.to_datetime(fm.launch_date).dt.strftime("%Y-%m-%d")
+assert fm.amfi_code.is_unique and fm.expense_ratio_pct.between(0.1, 2.5).all()
+fm.to_csv(PROC/"clean_fund_master.csv", index=False)
+
+aum = pd.read_csv(RAW/"03_aum_by_fund_house.csv")
+assert ((aum.aum_lakh_crore*1e5 - aum.aum_crore).abs() <= 1).all()          # units consistent
+aum["date"] = pd.to_datetime(aum.date).dt.strftime("%Y-%m-%d")
+aum.rename(columns={"date": "aum_date"}).to_csv(PROC/"clean_aum.csv", index=False)
+
+sip = pd.read_csv(RAW/"04_monthly_sip_inflows.csv")
+sip["month_start"] = pd.to_datetime(sip.month + "-01").dt.strftime("%Y-%m-%d")
+sip.to_csv(PROC/"clean_sip_inflows.csv", index=False)                       # 12 NULL yoy = expected
+
+cat = pd.read_csv(RAW/"05_category_inflows.csv")
+cat["fiscal_year"] = pd.to_datetime(cat.month + "-01").map(fiscal_year)
+cat.to_csv(PROC/"clean_category_inflows.csv", index=False)
+
+fol = pd.read_csv(RAW/"06_industry_folio_count.csv")
+fol["month_start"] = pd.to_datetime(fol.month + "-01").dt.strftime("%Y-%m-%d")
+fol.to_csv(PROC/"clean_folio_count.csv", index=False)
+
+hold = pd.read_csv(RAW/"09_portfolio_holdings.csv").drop_duplicates(["amfi_code", "stock_symbol"])
+assert ((hold.groupby("amfi_code").weight_pct.sum() - 100).abs() < 0.1).all()
+hold["portfolio_date"] = pd.to_datetime(hold.portfolio_date).dt.strftime("%Y-%m-%d")
+hold.to_csv(PROC/"clean_holdings.csv", index=False)
+
+bm = pd.read_csv(RAW/"10_benchmark_indices.csv", parse_dates=["date"])
+bm = bm.drop_duplicates(["date", "index_name"]).sort_values(["index_name", "date"])
+bm["daily_return_pct"] = bm.groupby("index_name").close_value.pct_change()*100
+bm = bm.rename(columns={"date": "bm_date"}).assign(bm_date=lambda d: d.bm_date.dt.strftime("%Y-%m-%d"))
+bm.to_csv(PROC/"clean_benchmark.csv", index=False)
+print("Step 5 done:", len(list(PROC.glob("clean_*.csv"))), "clean CSVs in", PROC)
+```
+**Expected:** `Step 5 done: 10 clean CSVs` (clean_nav, clean_transactions and clean_performance came from Steps 2–4; this cell adds the other seven).
+
 ## STEP 6 – Task 4: Design the star schema (60 min)
 1. Draw it first on paper: **dimensions** `dim_fund`, `dim_date`, `dim_investor`; **facts** `fact_nav`, `fact_transactions`, `fact_performance`, `fact_portfolio`, `fact_aum`, `fact_sip_industry`, `fact_category_inflow`, `fact_folio`, `fact_benchmark` (12 tables).
 2. Why `dim_investor`? Demographics repeat on 32,778 rows; normalising them removes redundancy and the Gurugram-type inconsistency.
@@ -118,7 +175,55 @@ df.to_sql("fact_nav", con, if_exists="append", index=False) # append, NOT replac
 **Trap:** `to_sql(if_exists="replace")` throws away your PK/FK/CHECK constraints. Always create from `schema.sql`, then `append`.
 **Load order:** dim_fund → dim_date → dim_investor → everything else (FKs need parents first).
 Store dates as `YYYY-MM-DD` text (SQLite has no DATE type) so `BETWEEN` and `ORDER BY` work.
-Verify:
+
+**Complete load cell (paste after Step 5). It builds `dim_date` and `dim_investor`, loads all 12 tables, and verifies:**
+```python
+import sqlite3
+dim_date = pd.DataFrame({"date": pd.date_range("2022-01-01", "2026-05-31", freq="D")})
+dim_date["date_id"]     = dim_date.date.dt.strftime("%Y%m%d").astype(int)
+dim_date["year"], dim_date["quarter"], dim_date["month"] = dim_date.date.dt.year, dim_date.date.dt.quarter, dim_date.date.dt.month
+dim_date["month_name"], dim_date["year_month"] = dim_date.date.dt.strftime("%b"), dim_date.date.dt.strftime("%Y-%m")
+dim_date["day_of_week"] = dim_date.date.dt.dayofweek
+dim_date["is_weekday"]  = (dim_date.day_of_week < 5).astype(int)
+dim_date["is_month_end"] = dim_date.date.dt.is_month_end.astype(int)
+dim_date["fiscal_year"] = dim_date.date.map(fiscal_year)
+dim_date["date"] = dim_date.date.dt.strftime("%Y-%m-%d")
+
+last = tx.sort_values("transaction_date").groupby("investor_id").tail(1).set_index("investor_id")
+g = tx.groupby("investor_id")
+dim_investor = pd.DataFrame({
+    "state": last.state, "city": last.city, "city_tier": last.city_tier, "age_group": last.age_group,
+    "gender": last.gender, "annual_income_lakh": last.annual_income_lakh, "latest_kyc_status": last.kyc_status,
+    "first_txn_date": g.transaction_date.min().dt.strftime("%Y-%m-%d"), "txn_count": g.size()}).reset_index()
+
+DB = ROOT/"data"/"db"/"bluestock_mf.db"; DB.parent.mkdir(parents=True, exist_ok=True)
+DB.unlink(missing_ok=True)
+con = sqlite3.connect(DB)
+con.executescript((ROOT/"sql"/"schema.sql").read_text())            # constraints come from schema.sql
+
+perf_cols = ["amfi_code","as_of_date","return_1yr_pct","return_3yr_pct","return_5yr_pct","benchmark_3yr_pct","alpha","beta",
+             "sharpe_ratio","sortino_ratio","std_dev_ann_pct","max_drawdown_pct","aum_crore","expense_ratio_pct",
+             "morningstar_rating","risk_grade","neg_sharpe_flag","expense_range_flag","anomaly_note"]
+tx_db = tx.rename(columns={"transaction_date": "txn_date"}).assign(txn_date=lambda d: d.txn_date.dt.strftime("%Y-%m-%d"))
+LOAD = {   # parents first, then facts
+  "dim_fund": fm, "dim_date": dim_date, "dim_investor": dim_investor,
+  "fact_nav": nav_out.rename(columns={"date": "nav_date"}),
+  "fact_transactions": tx_db[["tx_id","investor_id","amfi_code","txn_date","transaction_type","amount_inr",
+                              "payment_mode","kyc_status","is_weekend_txn","sip_below_min_flag"]],
+  "fact_performance": sp[perf_cols], "fact_portfolio": hold,
+  "fact_aum": aum.rename(columns={"date": "aum_date"}) if "date" in aum else aum,
+  "fact_sip_industry": sip[["month","month_start","sip_inflow_crore","active_sip_accounts_crore","new_sip_accounts_lakh","sip_aum_lakh_crore","yoy_growth_pct"]],
+  "fact_category_inflow": cat, "fact_folio": fol, "fact_benchmark": bm}
+for table, df in LOAD.items():
+    df.to_sql(table, con, if_exists="append", index=False)          # append, never replace
+con.commit()
+for table in LOAD:
+    print(f"{table:22}{con.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]:>8}")
+print("FK violations:", len(con.execute("PRAGMA foreign_key_check").fetchall()), "| integrity:", con.execute("PRAGMA integrity_check").fetchone()[0])
+con.close()
+```
+**Expected output:** the 12 row counts below, then `FK violations: 0 | integrity: ok`.
+Manual verify commands:
 ```python
 con.execute("PRAGMA foreign_key_check").fetchall()      # must be []
 con.execute("PRAGMA integrity_check").fetchone()        # ('ok',)
@@ -127,6 +232,7 @@ con.execute("PRAGMA integrity_check").fetchone()        # ('ok',)
 
 ## STEP 8 – Task 6: 12 SQL queries (60 min)
 Open the DB in **DB Browser for SQLite** (or `sqlite3 data/db/bluestock_mf.db`) and run `sql/queries.sql` one at a time. Required five + seven extras that use JOIN, CTE, `LAG`, `RANK() OVER (PARTITION BY …)`, `CASE WHEN`. Screenshot each result for the report.
+**How, in DB Browser for SQLite:** *Open Database* → `data/db/bluestock_mf.db` → tab **Execute SQL** → paste **one** query (they are separated by `-- Q#` comment lines; highlight one query and press `Ctrl+Enter`) → screenshot the result grid → save as `reports/screenshots/Q01.png` … `Q12.png`.
 
 | Q | Question | Check value |
 |---|---|---|
@@ -170,3 +276,9 @@ git add . && git commit -m "Day 2: Cleaned data + SQLite DB loaded" && git push 
 | `UNIQUE constraint failed: fact_nav` | duplicates left in NAV – drop on `(amfi_code,date)` |
 | Dates look like `2024-01-01 00:00:00` | convert with `.dt.strftime("%Y-%m-%d")` before `to_sql` |
 | Window-function error | SQLite ≥ 3.25 needed (`python -c "import sqlite3;print(sqlite3.sqlite_version)"`) |
+| `OSError ... jedi\third_party ... django-stubs` during `pip install` | Windows 260-char path limit (venv inside OneDrive) – use the venv in `~/venvs/bluestock` (Step 0) |
+| `Application Control policy has blocked this file` on `import sqlalchemy` | reinstall SQLAlchemy 2.0.36 pure-Python (Step 0) |
+| `from: command not found` / `import: command not found` | Python code pasted into Git Bash – run it in a notebook cell instead |
+| `cd: bluestock_mf_capstone: No such file or directory` | you are already in the repo root – skip the `cd` |
+| Notebook shows `/home/claude/...` paths | stale saved output – **Clear All Outputs**, select the `bluestock` kernel, **Run All** |
+| `database is locked` / `PermissionError` on the .db | OneDrive syncing – pause sync, close DB Browser, rerun |
