@@ -1,0 +1,11 @@
+amfi_code,scheme_name,benchmark,tracking_error_pct,fund_3y_return_pct,benchmark_3y_return_pct,information_ratio
+148567,Mirae Asset Large Cap Fund - Regular - Growth,NIFTY50,19.298,127.369,-23.656,1.895
+148567,Mirae Asset Large Cap Fund - Regular - Growth,NIFTY100,18.893,127.369,24.261,1.076
+100033,HDFC Mid-Cap Opportunities Fund - Regular - Growth,NIFTY50,22.897,139.318,-23.656,1.702
+100033,HDFC Mid-Cap Opportunities Fund - Regular - Growth,NIFTY100,22.581,139.318,24.261,1.007
+120505,ICICI Pru Midcap Fund - Regular - Growth,NIFTY50,22.721,117.93,-23.656,1.582
+120505,ICICI Pru Midcap Fund - Regular - Growth,NIFTY100,23.21,117.93,24.261,0.849
+120843,Kotak Flexicap Fund - Regular - Growth,NIFTY50,20.531,97.258,-23.656,1.563
+120843,Kotak Flexicap Fund - Regular - Growth,NIFTY100,20.665,97.258,24.261,0.767
+119094,Axis Midcap Fund - Regular - Growth,NIFTY50,23.965,152.859,-23.656,1.712
+119094,Axis Midcap Fund - Regular - Growth,NIFTY100,24.157,152.859,24.261,1.026
