@@ -1,0 +1,41 @@
+amfi_code,return_1yr_pct,cagr_3yr_pct,sharpe_ratio,sortino_ratio,alpha_pct,beta,std_dev_ann_pct,max_drawdown_pct,var95_daily_pct,cvar95_daily_pct,short_name,fund_house,category,sub_category,plan,risk_category,expense_ratio_pct,return_5yr_pct,aum_crore,morningstar_rating,provided_3yr_pct,provided_alpha_pct,provided_sharpe,scorecard_0_100,rank_overall,is_liquid_flag
+100016,-2.307,0.159,-0.202,-0.351,3.748,-0.058,14.548,-24.734,-1.436,-1.806,HDFC Top 100 (R),HDFC Mutual Fund,Equity,Large Cap,Regular,Moderate,1.55,11.32,6434,5,14.84,0.78,1.06,12.9,40,0
+100025,2.851,4.772,-0.567,-0.942,4.282,0.001,3.905,-4.308,-0.379,-0.499,HDFC Short Term Debt (R),HDFC Mutual Fund,Debt,Short Duration,Regular,Low,0.56,6.41,27953,3,7.37,1.98,1.84,32.6,33,0
+100033,48.424,33.76,1.094,1.829,27.195,0.005,18.937,-16.217,-1.903,-2.346,HDFC Mid-Cap Opportunities (R),HDFC Mutual Fund,Equity,Mid Cap,Regular,High,1.38,17.69,23185,5,16.58,0.95,0.87,82.2,2,0
+101206,44.94,32.726,1.027,1.8,21.4,0.021,14.568,-11.292,-1.328,-1.744,ABSL Frontline Equity (R),Aditya Birla Sun Life MF,Equity,Large Cap,Regular,Moderate,1.6,12.86,23500,5,13.78,1.34,0.98,72.7,8,0
+101207,-24.172,-3.159,0.163,0.277,10.897,-0.065,25.797,-35.447,-2.602,-3.246,ABSL Small Cap (R),Aditya Birla Sun Life MF,Equity,Small Cap,Regular,Very High,1.53,23.8,41613,5,22.38,1.84,0.9,22.1,37,0
+101208,6.907,6.08,-0.816,-1.681,6.086,0.0,0.506,-0.162,-0.027,-0.042,ABSL Liquid (R),Aditya Birla Sun Life MF,Debt,Liquid,Regular,Low,0.79,7.95,38995,5,5.14,1.18,5.14,32.9,32,1
+102885,19.08,18.254,0.817,1.436,17.049,-0.019,12.837,-10.86,-1.261,-1.549,UTI Nifty 50 Index (R),UTI Mutual Fund,Equity,Index,Regular,Moderate,1.57,11.31,7350,4,12.1,0.93,0.93,56.5,18,0
+102886,-12.845,-1.994,-0.206,-0.347,2.897,-0.042,18.135,-28.001,-1.922,-2.325,UTI Mid Cap (R),UTI Mutual Fund,Equity,Mid Cap,Regular,High,1.51,15.86,41728,5,15.61,1.12,0.82,13.6,39,0
+102887,11.22,26.212,0.62,1.089,16.211,0.017,15.758,-21.54,-1.523,-1.941,UTI Flexi Cap (R),UTI Mutual Fund,Equity,Flexi Cap,Regular,Moderately High,1.64,15.78,17912,5,15.34,1.79,0.96,49.2,22,0
+118632,23.22,18.185,1.082,1.85,21.829,-0.008,14.148,-17.414,-1.395,-1.762,Nippon India Large Cap (R),Nippon India MF,Equity,Large Cap,Regular,Moderate,1.51,14.7,20909,4,14.0,0.86,1.0,64.3,14,0
+118633,29.126,18.486,0.645,1.154,15.644,-0.037,13.997,-18.63,-1.344,-1.663,Nippon India Large Cap (D),Nippon India MF,Equity,Large Cap,Direct,Moderate,0.72,14.72,39475,3,12.33,1.7,0.88,58.6,16,0
+118634,23.503,8.6,0.448,0.746,17.501,0.103,25.242,-23.345,-2.544,-3.23,Nippon India Small Cap (R),Nippon India MF,Equity,Small Cap,Regular,Very High,1.53,21.88,43630,4,20.15,0.8,0.81,37.6,29,0
+118635,23.046,16.657,0.665,1.138,15.136,-0.001,12.983,-11.651,-1.255,-1.618,Nippon India ETF Nifty 50 BeES (D),Nippon India MF,Equity,Index/ETF,Direct,Moderate,0.89,12.31,20284,5,11.77,1.8,0.91,56.8,17,0
+118636,10.795,4.212,-0.357,-0.614,5.075,0.001,3.986,-8.316,-0.38,-0.492,Nippon India Gilt Securities (R),Nippon India MF,Debt,Gilt,Regular,Low,0.55,8.71,30030,4,5.31,0.89,1.33,33.9,30,0
+119092,4.102,0.609,0.031,0.053,6.9,0.01,13.951,-14.402,-1.375,-1.733,Axis Bluechip (R),Axis Mutual Fund,Equity,Large Cap,Regular,Moderate,1.64,14.14,25803,4,11.84,1.41,0.85,23.3,36,0
+119093,20.978,19.927,0.13,0.221,8.233,0.026,13.983,-21.751,-1.423,-1.749,Axis Bluechip (D),Axis Mutual Fund,Equity,Large Cap,Direct,Moderate,0.75,13.66,15866,4,12.14,1.43,0.87,49.1,23,0
+119094,29.913,36.236,0.998,1.704,26.077,-0.066,19.407,-20.961,-1.848,-2.426,Axis Midcap (R),Axis Mutual Fund,Equity,Mid Cap,Regular,High,1.38,18.94,28996,5,15.18,1.42,0.8,77.0,5,0
+119095,-44.595,-11.219,-0.076,-0.128,4.802,-0.067,25.067,-51.678,-2.619,-3.167,Axis Small Cap (R),Axis Mutual Fund,Equity,Small Cap,Regular,Very High,1.38,22.62,21545,4,20.98,0.51,0.84,17.2,38,0
+119120,5.17,5.558,-0.227,-0.377,5.621,-0.006,3.967,-4.329,-0.394,-0.501,SBI Magnum Gilt (R),SBI Mutual Fund,Debt,Gilt,Regular,Low,0.77,5.43,24101,5,6.07,1.6,1.52,33.8,31,0
+119551,50.554,28.193,1.208,2.14,23.201,-0.032,13.741,-15.012,-1.285,-1.64,SBI Bluechip (R),SBI Mutual Fund,Equity,Large Cap,Regular,Moderate,1.54,14.45,14288,4,12.36,0.87,0.88,74.8,7,0
+119552,7.995,15.199,0.953,1.61,19.869,-0.026,13.939,-11.803,-1.35,-1.734,SBI Bluechip (D),SBI Mutual Fund,Equity,Large Cap,Direct,Moderate,0.66,14.23,1231,3,11.3,1.78,0.81,66.0,11,0
+119598,83.614,28.076,0.945,1.675,30.337,-0.023,25.141,-28.706,-2.451,-3.06,SBI Small Cap (R),SBI Mutual Fund,Equity,Small Cap,Regular,Very High,1.43,20.67,19259,5,23.39,1.23,0.94,71.1,9,0
+119599,10.359,0.185,-0.057,-0.094,4.882,0.062,24.95,-52.574,-2.686,-3.238,SBI Small Cap (D),SBI Mutual Fund,Equity,Small Cap,Direct,Very High,0.72,21.82,36061,4,23.14,1.13,0.93,25.4,35,0
+120503,3.641,14.693,0.798,1.338,17.703,-0.04,13.884,-13.898,-1.355,-1.745,ICICI Pru Bluechip (R),ICICI Prudential MF,Equity,Large Cap,Regular,Moderate,1.42,11.46,36022,4,11.54,0.66,0.82,54.4,19,0
+120504,13.649,27.887,1.027,1.805,21.195,0.016,14.364,-12.588,-1.373,-1.749,ICICI Pru Bluechip (D),ICICI Prudential MF,Equity,Large Cap,Direct,Moderate,0.8,13.02,41553,3,14.41,0.88,1.03,76.2,6,0
+120505,32.165,29.65,1.18,2.029,29.264,0.001,19.291,-18.189,-1.889,-2.434,ICICI Pru Midcap (R),ICICI Prudential MF,Equity,Mid Cap,Regular,High,1.36,17.55,979,3,18.08,0.89,0.95,82.2,2,0
+120506,34.359,18.099,0.649,1.096,16.254,0.042,15.231,-19.826,-1.439,-1.94,ICICI Pru Value Discovery (R),ICICI Prudential MF,Equity,Value,Regular,Moderately High,1.41,12.6,2571,4,14.76,0.55,0.98,52.6,21,0
+120507,7.067,7.063,0.496,1.052,6.746,-0.0,0.494,-0.098,-0.022,-0.037,ICICI Pru Liquid (R),ICICI Prudential MF,Debt,Liquid,Regular,Low,0.74,7.94,39116,5,7.68,1.85,7.68,48.0,24,1
+120841,17.639,16.447,0.494,0.863,13.043,0.036,13.464,-17.574,-1.314,-1.636,Kotak Bluechip (R),Kotak Mahindra MF,Equity,Large Cap,Regular,Moderate,1.59,13.42,35585,3,12.25,1.27,0.87,39.4,28,0
+120842,19.379,9.896,0.076,0.125,7.804,0.018,17.895,-24.004,-1.822,-2.272,Kotak Emerging Equity (R),Kotak Mahindra MF,Equity,Mid Cap,Regular,High,1.56,17.75,47469,4,18.23,1.91,0.96,28.4,34,0
+120843,28.318,25.414,1.307,2.364,27.33,-0.023,15.887,-12.974,-1.451,-1.838,Kotak Flexicap (R),Kotak Mahindra MF,Equity,Flexi Cap,Regular,Moderately High,1.45,13.5,35012,5,15.65,1.85,0.98,79.8,4,0
+120844,6.781,6.555,-0.089,-0.188,6.456,-0.0,0.513,-0.116,-0.028,-0.041,Kotak Liquid (R),Kotak Mahindra MF,Debt,Liquid,Regular,Low,0.6,8.26,27623,3,6.18,1.52,6.18,41.1,27,1
+125497,29.579,17.768,0.776,1.331,17.73,0.049,14.669,-15.2,-1.459,-1.831,HDFC Top 100 (D),HDFC Mutual Fund,Equity,Large Cap,Direct,Moderate,0.92,13.48,10611,4,13.38,1.13,0.96,59.2,15,0
+125498,16.192,12.565,0.301,0.509,11.989,0.009,18.352,-21.117,-1.837,-2.309,HDFC Mid-Cap Opportunities (D),HDFC Mutual Fund,Equity,Mid Cap,Direct,High,0.78,15.85,18792,4,15.29,0.9,0.8,42.1,26,0
+148567,15.466,31.495,1.448,2.386,26.984,0.024,14.194,-11.266,-1.356,-1.762,Mirae Asset Large Cap (R),Mirae Asset MF,Equity,Large Cap,Regular,Moderate,1.46,12.68,11361,5,14.81,1.62,1.06,84.8,1,0
+148568,9.592,13.527,0.926,1.633,20.873,-0.026,15.429,-15.273,-1.471,-1.876,Mirae Asset Emerging Bluechip (R),Mirae Asset MF,Equity,Large & Mid Cap,Regular,Moderately High,1.52,15.68,49046,5,14.56,1.7,0.91,52.7,20,0
+148569,44.342,23.389,1.235,2.147,28.27,0.018,17.674,-16.397,-1.712,-2.133,Mirae Asset Tax Saver (R),Mirae Asset MF,Equity,ELSS,Regular,High,1.6,14.26,2989,5,13.58,0.54,0.8,69.9,10,0
+149322,19.205,16.613,0.464,0.762,13.173,-0.004,14.354,-14.845,-1.447,-1.84,DSP Top 100 Equity (R),DSP Mutual Fund,Equity,Large Cap,Regular,Moderate,1.54,12.35,41828,5,12.82,1.82,0.92,43.7,25,0
+149323,22.773,23.888,1.132,1.875,26.599,-0.003,17.746,-17.248,-1.788,-2.261,DSP Midcap (R),DSP Mutual Fund,Equity,Mid Cap,Regular,High,1.61,19.0,37835,4,17.16,1.02,0.9,66.0,11,0
+149324,63.359,25.316,0.95,1.62,30.058,0.011,24.84,-31.172,-2.348,-3.104,DSP Small Cap (R),DSP Mutual Fund,Equity,Small Cap,Regular,Very High,1.52,20.61,35124,4,20.08,0.69,0.8,65.9,13,0
