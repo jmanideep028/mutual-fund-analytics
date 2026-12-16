@@ -1,65 +1,42 @@
-# Capstone Project I - Mutual Fund Analytics
+# Mutual Fund Analytics Platform – Bluestock Fintech Capstone
 
-Analysis of Indian mutual-fund data: fund master, NAV history, plus live NAVs from [mfapi.in](https://www.mfapi.in/).
+End-to-end data project: raw AMFI/mfapi data → cleaned CSVs → SQLite star schema → risk analytics → Power BI dashboard → final report.
 
-## Project structure
+## What is inside
+| Folder | Content |
+|---|---|
+| `data/raw` | 10 original CSV files |
+| `data/processed` | cleaned CSVs |
+| `sql/` | `schema.sql` (12 tables), `queries.sql` (12 queries) |
+| `notebooks/` | 01 ingestion, 02 cleaning, 03 EDA, 04 performance, 05 advanced analytics |
+| `scripts/` | ETL, metrics, recommender, `run_pipeline.py` |
+| `dashboard/` | `bluestock_mf_dashboard.pbix`, `bluestock_mf_dashboard.pdf` |
+| `reports/` | `Final_Report.pdf`, `Bluestock_MF_Presentation.pptx` |
 
-```
-mutual-fund-analytics/
-├── data/
-│   ├── raw/            <- put the 10 provided CSVs here (live API pulls land here too)
-│   └── processed/      <- cleaned / derived data
-├── notebooks/          <- Jupyter analysis
-├── sql/                <- SQL schema & queries
-├── dashboard/          <- dashboard code
-├── reports/            <- data-quality summary, logs, final report
-├── data_ingestion.py   <- Day 1: load, profile, explore, validate
-├── live_nav_fetch.py   <- Day 1: live NAV from mfapi.in
-└── requirements.txt
-```
-
-## Setup
-
+## How to set up
 ```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows PowerShell:  .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m venv ~/venvs/bluestock
+source ~/venvs/bluestock/Scripts/activate      # Windows Git Bash
+python -m pip install -r requirements.txt
 ```
 
-## Day 1 - run order
-
-| Step | Command | Output |
-|---|---|---|
-| 1. Copy the 10 CSVs into `data/raw/` | - | - |
-| 2. Load, profile, explore, validate | `python data_ingestion.py` | `reports/day1_data_quality_summary.md`, `reports/day1_ingestion_log.txt`, `data/processed/day1_*.csv` |
-| 3-4. Live NAV (HDFC + 5 schemes) | `python live_nav_fetch.py` | `data/raw/live_nav_<code>.csv`, `live_nav_all.csv`, `live_nav_meta.csv`, `api_json/` |
-
-Useful options:
-
+## How to run the ETL
 ```bash
-python data_ingestion.py --master-file fund_master.csv --nav-file nav_history.csv   # if auto-detect picks the wrong file
-python live_nav_fetch.py --codes 125497                                              # Task 3 only
-python live_nav_fetch.py --search "hdfc large cap direct"                            # verify / find an AMFI code
+python scripts/run_pipeline.py
 ```
+This cleans the data, builds `data/db/bluestock_mf.db`, computes metrics and rebuilds the report.
+(The `.db` file is not committed; it is re-created by the script.)
 
-`live_nav_fetch.py` prints the scheme name the API returns for each code and warns if it does not
-look like the expected fund house / large-cap fund - check those lines before trusting a code.
+## How to open the dashboard
+Open `dashboard/bluestock_mf_dashboard.pbix` in Power BI Desktop. Published link: Not published (open the .pbix locally).
 
-## Git
+## Datasets
+10 CSVs from AMFI India, mfapi.in and NSE/BSE public data. NAV and transactions are partly simulated (see Limitations in the report).
 
-```bash
-git init
-git add .
-git commit -m "Initial project structure"
-git branch -M main
-git remote add origin https://github.com/<your-username>/mutual-fund-analytics.git
-git push -u origin main
+## Key results
+- 40 schemes, 46,000 NAV rows, 32,778 transactions, 12-table database with 0 foreign-key violations.
+- Top fund by composite score: Mirae Asset Large Cap.
+- Small cap funds had the deepest drawdowns (up to −52.6%).
 
-# ... after running the Day 1 scripts:
-git add .
-git commit -m "Day 1: Data ingestion complete"
-git push
-```
-
-`data/raw/*` and `data/processed/*` are git-ignored (folders are kept via `.gitkeep`). Remove those
-lines from `.gitignore` if your course requires the CSVs in the repo. Reports are committed.
+## Author
+Jammalpur Manideep – Data Analyst Intern, Bluestock Fintech. Educational project, not financial advice.

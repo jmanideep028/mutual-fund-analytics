@@ -14,3 +14,10 @@ Thumbs.db
 
 *.db
 *.sqlite
+/R.json
+/metrics.csv
+/sector_hhi.csv
+/charts/
+check_deep.py
+check_submission.sh
+Day*_Step_by_Step_Guide.md

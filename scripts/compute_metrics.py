@@ -125,6 +125,7 @@ OWN = {"NIFTY 100 TRI": "NIFTY100", "NIFTY 50 TRI": "NIFTY50", "NIFTY 500 TRI": 
 bench_of = fm.set_index("amfi_code")["benchmark"].map(OWN)
 
 def reg(y, x):
+    """Regress fund returns y on benchmark returns x; return alpha (% a year), beta, R-squared, p-value."""
     r = stats.linregress(x.values, y.values)
     return r.intercept * TD * 100, r.slope, r.rvalue ** 2, r.pvalue
 
@@ -179,6 +180,7 @@ sc = (fm[["amfi_code", "fund_house", "scheme_name", "category", "sub_category", 
       .merge(mdd[["amfi_code", "max_drawdown_pct"]], on="amfi_code"))
 
 def pct_rank(s, higher_is_better=True):
+    """Return the percentile rank of each value from 0 to 100 (100 is best)."""
     return s.rank(pct=True, ascending=higher_is_better) * 100     # 100 = best
 
 sc["r_3y"]      = pct_rank(sc.cagr_3y_pct)
@@ -229,7 +231,7 @@ te.round(2)
 base = cagr_df.scheme_name.str.replace(r" - (Regular|Direct).*", "", regex=True)
 pair = (cagr_df.assign(scheme=base).pivot_table(index="scheme", columns="plan", values="cagr_3y_pct")
         .dropna().assign(gap_pp=lambda d: d.Direct - d.Regular))
-print("In real life Direct beats Regular by only ~0.5-1.0 pp/yr (same portfolio, lower cost). Here:")
+
 pair.round(1).sort_values("gap_pp")
 
 expected = ["returns_computed", "daily_returns", "cagr_report", "sharpe_values", "sortino_values",
